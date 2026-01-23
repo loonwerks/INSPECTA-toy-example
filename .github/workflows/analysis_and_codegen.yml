@@ -128,7 +128,7 @@ jobs:
       uses: actions/checkout@v4
       with:
         repository: loonwerks/HAMR-Codegen-CI-Action
-        path: HAMR-CI-Action
+        path: HAMR-Codegen-CI-Action
     - name: HAMR Code Generation
       id : hamr
       uses: ./HAMR-Codegen-CI-Action@4.20250825.20d1bda
