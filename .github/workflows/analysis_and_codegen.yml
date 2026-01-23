@@ -1,0 +1,111 @@
+name: Model Analysis and Code Generation
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - '**.aadl'
+  pull_request:
+    types: ["opened", "reopened", "edited"]
+  workflow_dispatch:
+
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+    - uses: actions/checkout@v4
+    - name: Copy Resolint Analysis Action
+      uses: actions/checkout@v4
+      with:
+        repository: loonwerks/Resolint-CI-Action
+        path: Resolint-CI-Action
+    - name: Resolint Analysis
+      id : resolint
+      uses: ./Resolint-CI-Action
+      with:
+        project-name: INSPECTA-Toy-Example
+        component-to-analyze: platform::ZCU102.Impl
+    - name: Get analysis timestamp
+      run: echo "Analysis timestamp is ${{ steps.conformance.outputs.timestamp }}"
+    - name: Get analysis status
+      run: echo "Analysis status is ${{ steps.conformance.outputs.status }}"
+    - name: Get analysis status-messages
+      run: echo "Analysis status messages are ${{ steps.conformance.outputs.status-messages }}"
+    - name: Archive analysis results
+      uses: actions/upload-artifact@v4
+      with:
+        name: resolint-analysis-report
+        path: Resolint_output.json
+        retention-days: 30
+
+  verify:
+    needs:
+      - conformance
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+    - uses: actions/checkout@v4
+    - name: Copy AGREE Analysis Action
+      uses: actions/checkout@v4
+      with:
+        repository: loonwerks/AGREE-CI-Action
+        path: AGREE-CI-Action
+    - name: AGREE Analysis
+      id : agree
+      uses: ./AGREE-CI-Action
+      with:
+        project-name: INSPECTA-Toy-Example
+        component-to-analyze: Integer_Toy::top_level.Impl
+        analysis-strategy: single
+    - name: Get analysis timestamp
+      run: echo "Analysis timestamp is ${{ steps.agree.outputs.timestamp }}"
+    - name: Get analysis status
+      run: echo "Analysis status is ${{ steps.agree.outputs.status }}"
+    - name: Get analysis status-messages
+      run: echo "Analysis status messages are ${{ steps.agree.outputs.status-messages }}"
+    - name: Archive analysis results
+      uses: actions/upload-artifact@v4
+      with:
+        name: agree-analysis-report
+        path: AGREE_output.json
+        retention-days: 30
+
+  codegen:
+    needs:
+      - verify
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+    - uses: actions/checkout@v4
+    - name: Copy HAMR Codegen Action
+      uses: actions/checkout@v4
+      with:
+        repository: loonwerks/HAMR-CI-Action
+        path: HAMR-CI-Action
+    - name: HAMR Code Generation
+      id : hamr
+      uses: ./HAMR-CI-Action
+      with:
+        project-name: INSPECTA-Toy-Example
+        component-to-analyze: Integer_Toy::top_level.Impl
+    - name: Get analysis timestamp
+      run: echo "Analysis timestamp is ${{ steps.hamr.outputs.timestamp }}"
+    - name: Get analysis status
+      run: echo "Analysis status is ${{ steps.hamr.outputs.status }}"
+    - name: Get analysis status-messages
+      run: echo "Analysis status messages are ${{ steps.hamr.outputs.status-messages }}"
+    - name: Archive code generation report
+      uses: actions/upload-artifact@v4
+      with:
+        name: hamr-codegen-report
+        path: inspecta-dashboard/dashboard/data/hamr_gen_output.txt
+        retention-days: 30
+      with:
+        name: hamr-gen-microkit
+        path: microkit
+        retention-days: 30
+      with:
+        name: hamr-gen_cloc
+        path: inspecta-dashboard/dashboard/data/hamr_gen_cloc.json
+        retention-days: 30
