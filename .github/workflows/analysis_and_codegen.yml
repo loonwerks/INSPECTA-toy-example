@@ -101,9 +101,15 @@ jobs:
         name: hamr-codegen-report
         path: inspecta-dashboard/dashboard/data/hamr_gen_output.txt
         retention-days: 30
+    - name: Archive generated code
+      uses: actions/upload-artifact@v4
+      with:
         name: hamr-gen-microkit
         path: microkit
         retention-days: 30
+    - name: Archive code generation cloc
+      uses: actions/upload-artifact@v4
+      with:
         name: hamr-gen_cloc
         path: inspecta-dashboard/dashboard/data/hamr_gen_cloc.json
         retention-days: 30
