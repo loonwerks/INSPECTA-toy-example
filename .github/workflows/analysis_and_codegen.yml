@@ -87,7 +87,6 @@ jobs:
       id : agree
       uses: ./AGREE-CI-Action
       with:
-        project-name: INSPECTA-toy-example
         component-to-analyze: platform::ZCU102.Impl
         analysis-strategy: single
     - name: Get analysis timestamp
