@@ -13,7 +13,24 @@ jobs:
   conformance:
     runs-on: ubuntu-latest
     continue-on-error: true
+
+    permissions:
+      contents: read
+      packages: read
+      attestations: read
+      id-token: read
+
     steps:
+    - name: Checkout repository
+      uses: actions/checkout@v5
+
+    - name: Log in to the Container registry
+      uses: docker/login-action@65b78e6e13532edd9afa3aa52ac7964289d1a9c1
+      with:
+        registry: ${{ env.REGISTRY }}
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+
     - uses: actions/checkout@v4
     - name: Copy Resolint Analysis Action
       uses: actions/checkout@v4
@@ -44,7 +61,23 @@ jobs:
       - conformance
     runs-on: ubuntu-latest
     continue-on-error: true
+    permissions:
+      contents: read
+      packages: read
+      attestations: read
+      id-token: read
+
     steps:
+    - name: Checkout repository
+      uses: actions/checkout@v5
+
+    - name: Log in to the Container registry
+      uses: docker/login-action@65b78e6e13532edd9afa3aa52ac7964289d1a9c1
+      with:
+        registry: ${{ env.REGISTRY }}
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+
     - uses: actions/checkout@v4
     - name: Copy AGREE Analysis Action
       uses: actions/checkout@v4
@@ -75,7 +108,23 @@ jobs:
     needs:
       - verify
     runs-on: ubuntu-latest
-    continue-on-error: true
+    permissions:
+      contents: read
+      packages: read
+      attestations: read
+      id-token: read
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v5
+
+    - name: Log in to the Container registry
+      uses: docker/login-action@65b78e6e13532edd9afa3aa52ac7964289d1a9c1
+      with:
+        registry: ${{ env.REGISTRY }}
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+
     steps:
     - uses: actions/checkout@v4
     - name: Copy HAMR Codegen Action
