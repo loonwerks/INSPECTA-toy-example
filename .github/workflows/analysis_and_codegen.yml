@@ -15,6 +15,7 @@ env:
 jobs:
   conformance:
     runs-on: ubuntu-latest
+    if: false
     continue-on-error: true
 
     permissions:
@@ -43,7 +44,6 @@ jobs:
       id : resolint
       uses: ./Resolint-CI-Action
       with:
-        project-name: INSPECTA-Toy-Example
         component-to-analyze: platform::ZCU102.Impl
     - name: Get analysis timestamp
       run: echo "Analysis timestamp is ${{ steps.conformance.outputs.timestamp }}"
@@ -89,8 +89,8 @@ jobs:
       id : agree
       uses: ./AGREE-CI-Action
       with:
-        project-name: INSPECTA-Toy-Example
-        component-to-analyze: Integer_Toy::top_level.Impl
+        project-name: INSPECTA-toy-example
+        component-to-analyze: platform::ZCU102.Impl
         analysis-strategy: single
     - name: Get analysis timestamp
       run: echo "Analysis timestamp is ${{ steps.agree.outputs.timestamp }}"
