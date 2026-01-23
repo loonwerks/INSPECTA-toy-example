@@ -133,8 +133,7 @@ jobs:
       id : hamr
       uses: ./HAMR-Codegen-CI-Action@4.20250825.20d1bda
       with:
-        project-name: INSPECTA-Toy-Example
-        component-to-analyze: Integer_Toy::top_level.Impl
+        aadl-dir: .
     - name: Get analysis timestamp
       run: echo "Analysis timestamp is ${{ steps.hamr.outputs.timestamp }}"
     - name: Get analysis status
