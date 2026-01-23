@@ -129,9 +129,10 @@ jobs:
       with:
         repository: loonwerks/HAMR-Codegen-CI-Action
         path: HAMR-Codegen-CI-Action
+        ref: 4.20250825.20d1bda
     - name: HAMR Code Generation
       id : hamr
-      uses: ./HAMR-Codegen-CI-Action@4.20250825.20d1bda
+      uses: ./HAMR-Codegen-CI-Action
       with:
         aadl-dir: .
     - name: Get analysis timestamp
