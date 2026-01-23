@@ -87,6 +87,7 @@ jobs:
       id : agree
       uses: ./AGREE-CI-Action
       with:
+        project-name: .
         component-to-analyze: platform::ZCU102.Impl
         analysis-strategy: single
     - name: Get analysis timestamp
