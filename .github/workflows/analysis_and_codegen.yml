@@ -125,7 +125,6 @@ jobs:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
 
-    steps:
     - uses: actions/checkout@v4
     - name: Copy HAMR Codegen Action
       uses: actions/checkout@v4
