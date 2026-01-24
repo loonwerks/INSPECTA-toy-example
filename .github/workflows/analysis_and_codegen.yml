@@ -44,6 +44,7 @@ jobs:
       id : resolint
       uses: ./Resolint-CI-Action
       with:
+        project-path: isolate-ethernet-simple
         component-to-analyze: platform::ZCU102.Impl
     - name: Get analysis timestamp
       run: echo "Analysis timestamp is ${{ steps.conformance.outputs.timestamp }}"
@@ -87,7 +88,7 @@ jobs:
       id : agree
       uses: ./AGREE-CI-Action
       with:
-        project-name: .
+        project-name: isolate-ethernet-simple
         component-to-analyze: platform::ZCU102.Impl
         analysis-strategy: single
     - name: Get analysis timestamp
@@ -134,7 +135,7 @@ jobs:
       id : hamr
       uses: ./HAMR-Codegen-CI-Action
       with:
-        aadl-dir: .
+        aadl-dir: isolate-ethernet-simple
     - name: Get analysis timestamp
       run: echo "Analysis timestamp is ${{ steps.hamr.outputs.timestamp }}"
     - name: Get analysis status
