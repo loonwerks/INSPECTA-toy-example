@@ -85,8 +85,9 @@ jobs:
       with:
         repository: loonwerks/Resolute-CI-Action
         path: Resolute-CI-Action
+        ref: 4.20250825.20d1bda
     - name: Resolute Analysis
-      id : resolint
+      id : resolute
       uses: ./Resolute-CI-Action
       with:
         project-path: isolate-ethernet-simple
@@ -101,7 +102,7 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: resolute-analysis-report
-        path: Resoute_output.json
+        path: Resolute_output.json
         retention-days: 30
 
   verify:
