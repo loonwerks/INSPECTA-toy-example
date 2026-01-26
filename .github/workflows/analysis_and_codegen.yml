@@ -61,7 +61,6 @@ jobs:
 
   validation:
     runs-on: ubuntu-latest
-    if: false
     continue-on-error: true
 
     permissions:
