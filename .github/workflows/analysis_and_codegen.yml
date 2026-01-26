@@ -85,7 +85,7 @@ jobs:
       with:
         repository: loonwerks/Resolute-CI-Action
         path: Resolute-CI-Action
-        ref: 1.0.0
+        ref: v1.0.0
     - name: Resolute Analysis
       id : resolute
       uses: ./Resolute-CI-Action
