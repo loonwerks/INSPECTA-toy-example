@@ -85,13 +85,14 @@ jobs:
       with:
         repository: loonwerks/Resolute-CI-Action
         path: Resolute-CI-Action
-        ref: v1.2.0
+        #ref: v1.2.0
     - name: Resolute Analysis
       id : resolute
       uses: ./Resolute-CI-Action
       with:
         project-path: isolate-ethernet-simple
         component-to-analyze: platform::ZCU102.Impl
+        output-path: Resolute_output.json
     - name: Get analysis timestamp
       run: echo "Analysis timestamp is ${{ steps.conformance.outputs.timestamp }}"
     - name: Get analysis status
